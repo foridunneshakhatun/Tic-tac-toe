@@ -1,0 +1,129 @@
+/* Reset some default styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  color: #fff;
+}
+
+.container {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 20px 30px;
+  border-radius: 15px;
+  box-shadow: 0 0 30px rgba(0,0,0,0.3);
+  width: 320px;
+  max-width: 90vw;
+  text-align: center;
+  backdrop-filter: blur(10px);
+}
+
+h1 {
+  margin-bottom: 15px;
+  color: #fff;
+  text-shadow: 0 0 5px rgba(0,0,0,0.5);
+}
+
+#status {
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+  font-weight: 600;
+  text-shadow: 0 0 3px rgba(0,0,0,0.4);
+}
+
+#current-player {
+  font-weight: bold;
+  color: #ffd700; /* gold */
+  text-shadow: 0 0 5px #ffd700;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.cell {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  height: 80px;
+  font-size: 3rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 0 5px rgba(255,255,255,0.2);
+}
+
+.cell:hover:not(.disabled) {
+  background-color: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 0 15px #ffd700;
+}
+
+.cell.disabled {
+  cursor: default;
+  color: #ddd;
+  box-shadow: none;
+}
+
+/* Player colors */
+.cell.x {
+  color: #ff4d4d; /* red */
+  text-shadow: 0 0 8px #ff4d4d;
+}
+
+.cell.o {
+  color: #4d94ff; /* blue */
+  text-shadow: 0 0 8px #4d94ff;
+}
+
+/* Highlight winning cells */
+.cell.winning {
+  background-color: #ffd700;
+  color: #000 !important;
+  box-shadow: 0 0 20px #ffd700;
+  font-weight: 900;
+}
+
+/* Reset button */
+#reset-btn {
+  padding: 10px 20px;
+  font-size: 1rem;
+  border: none;
+  background-color: #ffd700;
+  color: #000;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: background-color 0.3s ease;
+  box-shadow: 0 0 10px #ffd700;
+}
+
+#reset-btn:hover {
+  background-color: #e6c200;
+}
+
+/* Responsive */
+@media (max-width: 400px) {
+  .cell {
+    height: 60px;
+    font-size: 2.2rem;
+  }
+  .container {
+    width: 280px;
+  }
+}
